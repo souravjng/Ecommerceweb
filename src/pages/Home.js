@@ -1,35 +1,25 @@
-import React,{useEffect } from 'react';
-import Service from "../components/Service";
-import Partners from '../components/Partners';
+import React, { useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import Headseaction from '../components/Headseaction';
+import Service from '../components/Service';
 import Featureproducts from '../components/Featureproducts';
-import {  useSelector,useDispatch } from 'react-redux';
-import {fetchProducts} from '../store/productSlice';
+import Partners from '../components/Partners';
 import Loader from '../components/Loader';
+import { fetchProducts } from '../store/productSlice';
 
-
-
-const Home = (props) => {
-const dispatch=useDispatch();
-useEffect(() => {dispatch(fetchProducts());}, []);
-    
-const laptops=useSelector((state)=>state.product.featurelaptops);
-const smartphones=useSelector((state)=>state.product.featurephones);
-const {status}=useSelector((state)=>state.singleproduct);
-
-return(<>
-<div className='Homecontainer'>
-{status === 'Success' ? undefined :<Loader/> }
-<Headseaction/>
-<Service margin='0px 0px 0px 20px'  margin2='auto'/>
-<Featureproducts data={laptops} text="laptops"/>
-<Partners/>
-<Featureproducts data={smartphones} text="smartphones"/>
-
-
-
-
-</div>
-</>);
-}
+const Home = () => {
+  const dispatch = useDispatch();
+  const { data, featurelaptops, featurephones, status } = useSelector((s) => s.product);
+  useEffect(() => { if (!data.length) dispatch(fetchProducts()); }, [data.length, dispatch]);
+  if (!data.length) return status === 'error'
+    ? <div className='empty'><h2>Products didn’t load</h2><p>Check your connection, then refresh the page.</p></div>
+    : <Loader/>;
+  return (<>
+    <Headseaction product={featurephones[0] || data[0]}/>
+    <Service/>
+    <Featureproducts data={featurelaptops} text='laptops'/>
+    <Partners/>
+    <Featureproducts data={featurephones} text='smartphones'/>
+  </>);
+};
 export default Home;

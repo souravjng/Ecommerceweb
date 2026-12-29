@@ -7,17 +7,16 @@ export const SINGLESTATUSES = Object.freeze({
 });
 
 const singleSlice = createSlice({
-    name: 'product',
+    name: 'singleproduct',
     initialState: {
         singledata: [],
-        poster:[],
+        poster: [],
         status: SINGLESTATUSES.SUCCESS,
     },
     reducers: {
         setsingleProducts(state, action) {
-            state.singledata =action.payload;
-            state.poster=action.payload;
-
+            state.singledata = action.payload;
+            state.poster = action.payload;
         },
         setsingleStatus(state, action) {
             state.status = action.payload;
@@ -26,11 +25,10 @@ const singleSlice = createSlice({
 });
 
 export const { setsingleProducts, setsingleStatus } = singleSlice.actions;
-
 export default singleSlice.reducer;
 
-export function getsingleproduct(id=4) {
-    return async function fetchProductThunk(dispatch, getState) {
+export function getsingleproduct(id = 4) {
+    return async function fetchProductThunk(dispatch) {
         dispatch(setsingleStatus(SINGLESTATUSES.LOADING));
         try {
             const res = await fetch(`https://dummyjson.com/products/${id}`);
