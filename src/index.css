@@ -37,10 +37,10 @@ input[type=range]{accent-color:var(--red);padding:0;border:0}
 .hero h1{font-size:clamp(2.6rem,7vw,5.5rem);margin-bottom:20px}
 .hero p{max-width:46ch;margin-bottom:28px;font-size:1.1rem}
 .hero .btn{background:var(--white);color:var(--red);border-color:var(--white)}
-.arch{background:var(--white);border-radius:200px 20px 200px 20px;aspect-ratio:4/5;max-height:460px;width:100%;justify-self:center;display:grid;place-items:center;padding:32px}
+.arch{background:var(--white);border-radius:999px 999px 0 0;aspect-ratio:4/5;max-height:460px;width:100%;justify-self:center;display:grid;place-items:center;padding:32px}
 .arch img{max-height:100%;object-fit:contain}
 
-.grid{ border: 1px solid rgba(128, 128, 128, 0); display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.grid{border: 1px solid rgba(128, 128, 128, 0.007); display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
 .card{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .card:hover{border-color:var(--red)}
 .card img{aspect-ratio:1;object-fit:contain;width:100%;padding:16px}
@@ -74,9 +74,15 @@ input[type=range]{accent-color:var(--red);padding:0;border:0}
 .summary{background:var(--red);color:var(--white);border-radius:10px;padding:24px;display:grid;gap:16px;position:sticky;top:90px;overflow-x:auto}
 .summary .btn{background:var(--white);color:var(--red);border-color:var(--white)}
 .order{width:100%;border-collapse:collapse;font-size:.9rem}
-.order th,.order td{border-radius: 33px; padding:8px;text-align:right;vertical-align:top}
+.order th,.order td{border:1px solid var(--white);padding:8px;text-align:right;vertical-align:top}
 .order th:first-child,.order td:first-child{text-align:left}
 .order tfoot{font-weight:800;font-size:1rem}
+.checkout{display:grid;gap:10px}
+.checkout label{display:grid;gap:4px;font-weight:600}
+.table-scroll{overflow-x:auto}
+.orders{width:100%;border-collapse:collapse;font-size:.9rem;white-space:nowrap}
+.orders th,.orders td{border:1px solid var(--line);padding:10px;text-align:left}
+.orders th{background:var(--red);color:var(--white)}
 .empty{min-height:55vh;display:flex;flex-direction:column;gap:20px;align-items:center;justify-content:center;text-align:center;padding:24px}
 
 .form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px}
@@ -97,3 +103,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .menu{display:none;order:4;flex-basis:100%;flex-direction:column;padding-bottom:16px}
 .menu.open{display:flex}
 }
+
+:root{--dark-red:#8f0010;--light-red:#fff5f5}
+.arch{border-radius:200px 20px 200px 20px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.order th,.order td{border:0;border-bottom:1px solid rgba(255,255,255,.3)}
+.table-scroll{width:100%}
+.orders{min-width:1000px;border:2px solid var(--red);font-size:14px;color:#333}
+.orders th,.orders td{border:1px solid var(--red);padding:13px 12px;text-align:center}
+.orders thead th{background:linear-gradient(135deg,var(--red),var(--dark-red));border-color:var(--white)}
+.orders tbody tr:nth-child(even) td{background:var(--light-red)}
+.orders tbody tr:hover td{background:#ffe1e5}
+.order-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.empty .btn{margin:12px 8px;padding:12px 20px;background:var(--red);color:var(--white);border:0;border-radius:7px;font-size:15px}
+.empty .btn:hover{opacity:.85}
+.upload-btn,.clean-btn{padding:12px 24px;border:0;border-radius:8px;font-weight:600;cursor:pointer;color:var(--white)}
+.upload-btn{background:var(--red)}
+.upload-btn:hover{background:#a80718}
+.clean-btn{background:#167d45}
+.clean-btn:hover:not(:disabled){background:#105c32}
+.upload-btn:disabled,.clean-btn:disabled{opacity:.5;cursor:not-allowed}
+.upload-success{color:#168044;font-weight:600;margin-top:15px}
+.upload-error{color:var(--red);font-weight:600;margin-top:15px}
+.no-data{padding:40px 20px;text-align:center;border:1px dashed #999;border-radius:10px}
+@media(max-width:768px){.grid{grid-template-columns:1fr 1fr}}

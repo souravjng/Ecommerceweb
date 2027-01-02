@@ -25,11 +25,15 @@ const cartSlice = createSlice({
       if (found) found.Quantity = payload.Quantity;
       save(state);
     },
+    Clearcart(state) {
+      state.cartproducts = [];
+      save(state);
+    },
     Deletefromcart(state, { payload }) {
       state.cartproducts = state.cartproducts.filter((p) => p.productid !== payload);
       save(state);
     },
   },
 });
-export const { Addtocart, Setquantity, Deletefromcart } = cartSlice.actions;
+export const { Addtocart, Setquantity, Deletefromcart, Clearcart } = cartSlice.actions;
 export default cartSlice.reducer;
